@@ -1,0 +1,196 @@
+<section
+  class="scene congratulations-scene"
+  id="congratulationsScene"
+>
+  <div class="scene__art congratulations-scene__art">
+
+    <!-- =====================================
+         ПЕРВАЯ ФРАЗА
+    ====================================== -->
+
+    <div
+      class="congratulations-hint"
+      id="congratulationsHint"
+    >
+      Они ждали тебя.
+    </div>
+
+
+    <!-- =====================================
+         ЛЮДИ
+
+         Люди и коты:
+
+         Лера
+         Айнур
+         Саша
+         Мама
+         Рита
+         Шамиль
+         Ксюша
+         Лип
+         Арей
+         Луна
+    ====================================== -->
+
+
+    <!-- ЛЕРА — внизу слева -->
+
+    <button
+      class="congratulations-person person-lera"
+      type="button"
+      data-person="lera"
+      aria-label="Лера"
+    ></button>
+
+
+    <!-- АЙНУР — сверху слева, с кружкой -->
+
+    <button
+      class="congratulations-person person-aynur"
+      type="button"
+      data-person="aynur"
+      aria-label="Айнур"
+    ></button>
+
+
+    <!-- САША — сверху, за диваном -->
+
+    <button
+      class="congratulations-person person-sasha"
+      type="button"
+      data-person="sasha"
+      aria-label="Саша"
+    ></button>
+
+
+    <!-- МАМА — сидит под Сашей -->
+
+    <button
+      class="congratulations-person person-mom"
+      type="button"
+      data-person="mom"
+      aria-label="Мама"
+    ></button>
+
+
+    <!-- РИТА — в центре -->
+
+    <button
+      class="congratulations-person person-rita"
+      type="button"
+      data-person="rita"
+      aria-label="Рита"
+    ></button>
+
+
+    <!-- ШАМИЛЬ — справа от Риты -->
+
+    <button
+      class="congratulations-person person-shamil"
+      type="button"
+      data-person="shamil"
+      aria-label="Шамиль"
+    ></button>
+
+
+    <!-- КСЮША — крайняя справа -->
+
+    <button
+      class="congratulations-person person-ksyusha"
+      type="button"
+      data-person="ksyusha"
+      aria-label="Ксюша"
+    ></button>
+
+
+    <!-- КОТЫ — снизу -->
+
+    <button
+      class="congratulations-person person-lip"
+      type="button"
+      data-person="lip"
+      aria-label="Лип"
+    ></button>
+
+    <button
+      class="congratulations-person person-arey"
+      type="button"
+      data-person="arey"
+      aria-label="Арей"
+    ></button>
+
+    <button
+      class="congratulations-person person-luna"
+      type="button"
+      data-person="luna"
+      aria-label="Луна"
+    ></button>
+
+
+    <!-- =====================================
+         ПОЗДРАВЛЕНИЕ НА НИЖНЕМ ПЕРГАМЕНТЕ
+    ====================================== -->
+
+    <div
+      class="congratulations-message"
+      id="congratulationsMessage"
+      aria-live="polite"
+    >
+      <div
+        class="congratulations-message__name"
+        id="congratulationsMessageName"
+      ></div>
+
+      <div
+        class="congratulations-message__text"
+        id="congratulationsMessageText"
+      ></div>
+
+      <button
+        class="congratulations-message__next"
+        id="congratulationsMessageNext"
+        type="button"
+        aria-label="Следующая часть поздравления"
+        aria-controls="congratulationsMessageText"
+        hidden
+      >›</button>
+    </div>
+
+
+    <!-- =====================================
+         ПЕРЕХОД ДАЛЬШЕ
+    ====================================== -->
+
+    <button
+      class="congratulations-exit"
+      id="congratulationsExit"
+      type="button"
+    >
+      <span class="congratulations-exit__text">
+        Продолжить
+      </span>
+
+      <span class="congratulations-exit__symbol">
+        →
+      </span>
+    </button>
+
+    <button
+      class="final-scene-arrow final-scene-arrow--previous congratulations-postgame-arrow"
+      type="button"
+      data-congratulations-nav="previous"
+      aria-label="Предыдущая финальная сцена"
+      hidden
+    >‹</button>
+
+    <button
+      class="final-scene-arrow final-scene-arrow--next congratulations-postgame-arrow"
+      type="button"
+      data-congratulations-nav="next"
+      aria-label="Следующая финальная сцена"
+      hidden
+    >›</button>
+
+  </div>
+</section>

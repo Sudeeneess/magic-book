@@ -1,0 +1,123 @@
+/* =========================================================
+   ФИНАЛЬНАЯ КОМНАТА / ПОСТГЕЙМ
+   ========================================================= */
+
+.final-room-scene {
+  background: #080504;
+}
+
+
+.final-room-scene__art {
+  position: relative;
+
+  background-image:
+    url("../assets/final/final-room.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   КНИГА POSTGAME
+   ========================================================= */
+
+.final-room-book {
+  position: absolute;
+
+  left: 47%;
+  top: 49%;
+
+  width: 34%;
+  height: 23%;
+
+  z-index: 25;
+
+  margin: 0;
+  padding: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: 0;
+  border-radius: 0;
+  outline: none;
+
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+.final-room-book.is-awake {
+  pointer-events: auto;
+}
+
+.final-room-book:hover,
+.final-room-book:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  outline: none;
+}
+
+/* =========================================================
+   ЕДВА ЗАМЕТНАЯ ФРАЗА
+   ========================================================= */
+
+.final-room-whisper {
+  position: absolute;
+
+  left: 50%;
+  top: 12%;
+
+  transform:
+    translate(-50%, 8px);
+
+  z-index: 15;
+
+  color:
+    rgba(231, 207, 151, 0.86);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(16px, 1.5vw, 24px);
+
+  font-style: italic;
+
+  letter-spacing: 0.05em;
+
+  text-align: center;
+
+  text-shadow:
+    0 2px 4px
+    rgba(0, 0, 0, 0.85);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 1.5s ease,
+    transform 1.5s ease;
+}
+
+
+.final-room-whisper.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0);
+}
+
+
+.final-room-whisper.is-gone {
+  opacity: 0;
+}

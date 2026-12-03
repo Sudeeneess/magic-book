@@ -1,0 +1,227 @@
+<section class="scene location-scene novosibirsk-scene" id="novosibirskScene">
+
+  <div class="scene__art location-scene__art novosibirsk-scene__art">
+
+    <!-- =====================================================
+         ЖИВЫЕ ПРЕДМЕТЫ
+    ====================================================== -->
+
+    <!-- Рюкзак -->
+    <button
+      class="novosibirsk-hotspot hotspot-backpack"
+      type="button"
+      data-reaction="Интересно, сколько всего можно было таскать с собой каждый день и всё равно забыть именно то, что нужно."
+      aria-label="Рюкзак"
+    ></button>
+
+
+    <!-- Кофе -->
+    <button
+      class="novosibirsk-hotspot hotspot-coffee"
+      type="button"
+      data-reaction="Кажется, без этого половина студентов вообще бы не существовала."
+      aria-label="Кофе"
+    ></button>
+
+
+    <!-- Стопка книг -->
+    <button
+      class="novosibirsk-hotspot hotspot-books"
+      type="button"
+      data-reaction="Сколько всего пришлось прочитать… или хотя бы сделать вид, что прочитала."
+      aria-label="Книги"
+    ></button>
+
+
+    <!-- Лист с записями -->
+    <button
+      class="novosibirsk-hotspot hotspot-notes"
+      type="button"
+      data-reaction="Вот смотришь на это сейчас — и уже совершенно непонятно, как оно когда-то имело смысл."
+      aria-label="Записи"
+    ></button>
+
+
+    <!-- Ручка -->
+    <button
+      class="novosibirsk-hotspot hotspot-pen"
+      type="button"
+      data-reaction="Главное — записать. Понять можно потом."
+      aria-label="Ручка"
+    ></button>
+
+
+    <!-- Шарф -->
+    <button
+      class="novosibirsk-hotspot hotspot-scarf"
+      type="button"
+      data-reaction="Новосибирск без этого предмета гардероба, кажется, не считается."
+      aria-label="Шарф"
+    ></button>
+
+
+    <!-- Сам НГТУ -->
+    <button
+      class="novosibirsk-hotspot hotspot-ngtu"
+      type="button"
+      data-reaction="Странно смотреть на место, в котором когда-то проходила обычная жизнь, а теперь оно уже целая глава."
+      aria-label="НГТУ"
+    ></button>
+
+
+    <!-- Рябина, важнейший сюжетный объект -->
+    <button
+      class="novosibirsk-hotspot hotspot-rowan"
+      type="button"
+      data-reaction="Нет, это не интерактивный сюжетный объект. Это просто рябина."
+      aria-label="Рябина"
+    ></button>
+
+
+
+    <!-- =====================================================
+         НАХОДКИ ДЛЯ КНИГИ
+    ====================================================== -->
+
+    <!--
+      Открытая тетрадь → студенческое воспоминание.
+      Саша теперь открывается только по клику на неё в общежитии.
+    -->
+    <button
+      class="novosibirsk-hotspot hotspot-notebook"
+      type="button"
+
+      data-reaction="Интересно, сколько дружб начинаются просто потому, что однажды вы оказались в одном месте и в одно время."
+
+      data-collection-type="memories"
+      data-collection-id="ngtu-friendship"
+      data-collection-title="Студенческие годы"
+
+      aria-label="Открытая тетрадь"
+    ></button>
+
+
+    <!--
+      Дорожка перед НГТУ → приезд Леры.
+    -->
+    <button
+      class="novosibirsk-hotspot hotspot-path"
+      type="button"
+
+      data-reaction="Кажется, я тоже однажды приехала сюда с великим планом."
+
+      data-collection-type="memories"
+      data-collection-id="rita-lera-novosibirsk"
+      data-collection-title="Приезд в Новосибирск"
+
+      aria-label="Дорожка перед НГТУ"
+    ></button>
+
+
+    <!--
+      Красный диплом → защита и выпуск.
+    -->
+    <button
+      class="novosibirsk-hotspot hotspot-diploma"
+      type="button"
+
+      data-reaction="Ну вот ради этой красной книжечки всё это, видимо, и было."
+
+      data-collection-type="memories"
+      data-collection-id="graduation"
+      data-collection-title="Красный диплом"
+
+      aria-label="Красный диплом"
+    ></button>
+
+
+
+    <!-- =====================================================
+         НИЖНИЙ ПЕРГАМЕНТ
+    ====================================================== -->
+
+    <div
+      class="location-dialogue"
+      id="novosibirskDialogue"
+      aria-live="polite"
+    >
+      <span
+        class="location-dialogue__line"
+        id="novosibirskDialogueText"
+      ></span>
+    </div>
+
+
+
+    <!-- =====================================================
+         КНИГА СОХРАНИЛА
+    ====================================================== -->
+
+    <div
+      class="location-collection-found"
+      id="novosibirskCollectionFound"
+      aria-live="polite"
+    >
+      <span class="location-collection-found__small">
+        Книга сохранила
+      </span>
+
+      <span
+        class="location-collection-found__title"
+        id="novosibirskCollectionFoundTitle"
+      ></span>
+    </div>
+
+
+
+    <!-- =====================================================
+         ПЕРВЫЙ ВХОД
+    ====================================================== -->
+
+    <div class="location-unlocked" id="novosibirskUnlocked">
+
+      <span class="location-unlocked__small">
+        Воспоминание разблокировано
+      </span>
+
+      <span class="location-unlocked__title">
+        Новосибирск
+      </span>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ПЕРЕХОД В ОБЩЕЖИТИЕ
+         Обязательная часть новосибирской главы.
+    ====================================================== -->
+
+    <button
+      class="novosibirsk-dorm-link"
+      id="novosibirskDormLink"
+      type="button"
+      aria-label="Перейти в общежитие"
+    >
+      <span>В общежитие</span>
+      <span>→</span>
+    </button>
+
+
+    <!-- =====================================================
+         ВЫХОД
+    ====================================================== -->
+
+    <button
+      class="location-exit"
+      id="novosibirskExit"
+      type="button"
+      aria-label="Вернуться к карте"
+    >
+      <span>←</span>
+      <span>К карте</span>
+    </button>
+
+  </div>
+
+</section>

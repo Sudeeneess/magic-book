@@ -1,0 +1,537 @@
+@import url(
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap'
+);
+
+
+/* =========================================
+   ГОСТИНАЯ
+========================================= */
+
+.room-scene {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background: #080402;
+}
+
+
+.room-scene__art {
+  z-index: 1;
+
+  background-image:
+    url("../assets/room/living-room.png");
+}
+
+
+/* =========================================
+   ВИНЬЕТКА
+========================================= */
+
+.room-scene__vignette {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      rgba(12, 5, 2, 0.12) 68%,
+      rgba(2, 1, 0, 0.55) 100%
+    );
+}
+
+
+/* =========================================
+   ДИАЛОГ
+
+   Располагаем поверх нарисованного
+   пергамента в нижней части картинки.
+========================================= */
+
+.room-dialogue {
+  position: absolute;
+
+  left: 50%;
+  bottom: 4.7%;
+
+  z-index: 20;
+
+  width: min(950px, 67vw);
+  min-height: 105px;
+
+  transform:
+    translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    14px 70px
+    16px 70px;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    filter 0.7s ease;
+}
+
+
+/* =========================================
+   ТЕКСТ
+========================================= */
+
+.room-dialogue__text {
+  width: 100%;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(18px, 1.42vw, 25px);
+
+  line-height: 1.25;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  color:
+    #2c130b;
+
+  text-shadow:
+    0 1px 0
+    rgba(255, 226, 164, 0.28);
+}
+
+
+/* =========================================
+   СТРЕЛОЧКА
+========================================= */
+
+.room-dialogue__next {
+  position: absolute;
+
+  right: 27px;
+  bottom: 24px;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 0;
+
+  outline: 0;
+
+  background: transparent;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 34px;
+
+  line-height: 28px;
+
+  color:
+    #6f351d;
+
+  cursor: pointer;
+
+  opacity: 0.75;
+
+  animation:
+    dialogueArrow
+    1.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ПОЯВЛЕНИЕ НОВОЙ РЕПЛИКИ
+========================================= */
+
+.room-dialogue__text.is-changing {
+  animation:
+    dialogueAppear
+    0.55s ease;
+}
+
+
+/* =========================================
+   КОНЕЦ ДИАЛОГА
+========================================= */
+
+.room-dialogue.is-finished {
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(8px);
+
+  filter:
+    blur(2px);
+}
+
+
+/* =========================================
+   КНИГА — КЛИКАБЕЛЬНАЯ ОБЛАСТЬ
+
+   ВАЖНО:
+   left/top/width/height потом
+   подгоним точно по картинке.
+========================================= */
+
+/* =========================================
+   НЕВИДИМАЯ КЛИКАБЕЛЬНАЯ ОБЛАСТЬ КНИГИ
+========================================= */
+
+.magic-book {
+  position: absolute;
+
+  left: 46%;
+  top: 61%;
+
+  width: 14%;
+  height: 10%;
+
+  z-index: 15;
+
+  padding: 0;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  /*
+    До окончания диалога книга
+    полностью неактивна.
+  */
+  opacity: 0;
+  pointer-events: none;
+
+  cursor: default;
+
+  transform: rotate(-3deg);
+
+  transition: opacity 0.9s ease;
+}
+
+
+/* После последней реплики */
+
+.magic-book.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   ПОСЛЕ ДИАЛОГА КНИГА АКТИВНА
+========================================= */
+
+.magic-book.is-active {
+  opacity: 1;
+
+  pointer-events: auto;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   СВЕЧЕНИЕ КНИГИ
+========================================= */
+
+.magic-book__glow {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 115%;
+  height: 125%;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(244, 191, 83, 0.33) 0%,
+      rgba(210, 126, 40, 0.14) 43%,
+      transparent 72%
+    );
+
+  filter:
+    blur(7px);
+
+  animation:
+    bookGlow
+    2.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ИСКРЫ
+========================================= */
+
+.magic-book__spark {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background:
+    #f6d58a;
+
+  box-shadow:
+    0 0 6px #f4c66c,
+    0 0 12px rgba(238, 170, 72, 0.75);
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+
+.magic-book__spark--1 {
+  left: 18%;
+  top: 55%;
+
+  animation:
+    bookSpark
+    2.3s ease-in-out infinite;
+}
+
+
+.magic-book__spark--2 {
+  left: 72%;
+  top: 25%;
+
+  animation:
+    bookSpark
+    2.8s 0.6s ease-in-out infinite;
+}
+
+
+.magic-book__spark--3 {
+  left: 84%;
+  top: 70%;
+
+  animation:
+    bookSpark
+    2.5s 1.2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ПОДСКАЗКА
+========================================= */
+
+.book-hint {
+  position: absolute;
+
+  left: 50%;
+  bottom: 6%;
+
+  z-index: 21;
+
+  transform:
+    translateX(-50%)
+    translateY(8px);
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(18px, 1.25vw, 22px);
+
+  font-style: italic;
+  font-weight: 700;
+
+  letter-spacing:
+    0.06em;
+
+  color:
+    #d4a557;
+
+  text-shadow:
+    0 0 8px
+    rgba(213, 159, 73, 0.35);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+
+.book-hint.is-visible {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* =========================================
+   АНИМАЦИИ
+========================================= */
+
+@keyframes dialogueAppear {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(4px);
+
+    filter:
+      blur(2px);
+  }
+
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+    filter:
+      blur(0);
+  }
+
+}
+
+
+@keyframes dialogueArrow {
+
+  0%,
+  100% {
+    transform:
+      translateX(0);
+
+    opacity: 0.55;
+  }
+
+
+  50% {
+    transform:
+      translateX(5px);
+
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes bookGlow {
+
+  0%,
+  100% {
+    opacity: 0.45;
+
+    transform:
+      translate(-50%, -50%)
+      scale(0.92);
+  }
+
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.1);
+  }
+
+}
+
+
+@keyframes bookSpark {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(8px)
+      scale(0.4);
+  }
+
+
+  30% {
+    opacity: 1;
+  }
+
+
+  70% {
+    opacity: 0.7;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-28px)
+      scale(1.1);
+  }
+
+}
+
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 700px) {
+
+  .room-dialogue {
+    width: 84vw;
+
+    bottom: 5%;
+
+    padding:
+      12px 45px
+      14px;
+  }
+
+
+  .room-dialogue__text {
+    font-size: 18px;
+  }
+
+
+  .room-dialogue__next {
+    right: 12px;
+  }
+
+}

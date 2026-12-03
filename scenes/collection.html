@@ -1,0 +1,104 @@
+<section class="scene collection-scene" id="collectionScene">
+  <div class="scene__art collection-scene__art">
+
+    <button
+      class="collection-back"
+      id="collectionBack"
+      type="button"
+    >
+      ← К книге
+    </button>
+
+    <div class="memory-book" id="memoryBook">
+
+      <!-- ВКЛАДКИ -->
+      <div class="memory-book__tabs">
+        <button
+          class="memory-book__tab is-active"
+          id="charactersTab"
+          type="button"
+          data-section="characters"
+        >
+          Персонажи
+        </button>
+
+        <button
+          class="memory-book__tab"
+          id="memoriesTab"
+          type="button"
+          data-section="memories"
+        >
+          Воспоминания
+        </button>
+      </div>
+
+      <!-- ПРОГРЕСС -->
+      <div
+        class="memory-book__progress"
+        id="collectionProgress"
+      >
+        0 / 0
+      </div>
+
+      <!-- КНИГА -->
+      <div
+        class="memory-book__spread"
+        id="collectionSpread"
+      >
+
+        <!-- ЛЕВАЯ СТРАНИЦА -->
+        <div
+          class="memory-book__page memory-book__page--left"
+          id="collectionLeftPage"
+        ></div>
+
+        <div class="memory-book__spine"></div>
+
+        <!-- ПРАВАЯ СТРАНИЦА -->
+        <div
+          class="memory-book__page memory-book__page--right"
+          id="collectionRightPage"
+        ></div>
+
+        <!-- ЛИСТ -->
+        <div
+          class="memory-book__turn-page"
+          id="collectionTurnPage"
+        ></div>
+
+      </div>
+
+      <!-- НАВИГАЦИЯ -->
+      <div class="memory-book__navigation">
+
+        <button
+          class="memory-book__arrow"
+          id="collectionPrev"
+          type="button"
+          aria-label="Предыдущий разворот"
+        >
+          ‹
+        </button>
+
+        <div
+          class="memory-book__page-number"
+          id="collectionPageNumber"
+        >
+          1 / 1
+        </div>
+
+        <button
+          class="memory-book__arrow"
+          id="collectionNext"
+          type="button"
+          aria-label="Следующий разворот"
+        >
+          ›
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,1327 @@
+/* =========================================================
+   ОБЩИЕ СТИЛИ ЛОКАЦИЙ
+========================================================= */
+
+.location-scene {
+  background: #0c0705;
+}
+
+.location-scene__art {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   НОВОСИБИРСК — НГТУ
+========================================================= */
+
+.novosibirsk-scene__art {
+  background-image:
+    url("../assets/novosibirsk/ngtu-main.png");
+}
+
+
+/* =========================================================
+   НОВЫЙ УРЕНГОЙ
+========================================================= */
+
+.novy-urengoy-scene__art {
+  background-image:
+    url("../assets/novy-urengoy/art-residence.png");
+}
+
+
+/* =========================================================
+   ТЮМЕНЬ
+========================================================= */
+
+.tyumen-scene__art {
+  background-image:
+    url("../assets/tyumen/rita-aynur.png");
+}
+
+
+/* =========================================================
+   КРАСНОЯРСК
+========================================================= */
+
+.krasnoyarsk-scene__art {
+  background-image:
+    url("../assets/krasnoyarsk/rita-sasha.png");
+}
+
+
+/* =========================================================
+   НОВОСИБИРСК — ОБЩЕЖИТИЕ
+========================================================= */
+
+.novosibirsk-dorm-scene__art {
+  background-image:
+    url("../assets/novosibirsk/dorm-room.png");
+}
+
+
+/* =========================================================
+   ОБЩИЙ ВИД ИНТЕРАКТИВНЫХ ТОЧЕК
+
+   Хотспоты почти незаметны.
+   Иллюстрация не должна заранее показывать,
+   какие предметы интерактивны.
+========================================================= */
+
+.novosibirsk-hotspot,
+.novy-hotspot,
+.tyumen-hotspot,
+.dorm-hotspot,
+.krasnoyarsk-hotspot {
+  position: absolute;
+
+  z-index: 18;
+
+  display: block;
+
+  padding: 0;
+  border: none;
+
+  border-radius: 30%;
+
+  background: transparent;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    filter 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+
+/* Лёгкий hover */
+
+.novosibirsk-hotspot:hover,
+.novy-hotspot:hover,
+.tyumen-hotspot:hover,
+.dorm-hotspot:hover,
+.krasnoyarsk-hotspot:hover {
+  background: transparent;
+
+  box-shadow:
+    inset 0 0 10px
+    rgba(238, 178, 69, 0.025);
+
+  filter:
+    brightness(1.018)
+    saturate(1.01);
+}
+
+
+/* Focus только для клавиатуры */
+
+.novosibirsk-hotspot:focus-visible,
+.novy-hotspot:focus-visible,
+.tyumen-hotspot:focus-visible,
+.dorm-hotspot:focus-visible,
+.krasnoyarsk-hotspot:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(246, 202, 111, 0.14);
+
+  filter:
+    brightness(1.025);
+}
+
+
+/* Лёгкий отклик после клика */
+
+.novosibirsk-hotspot.was-touched,
+.novy-hotspot.was-touched,
+.tyumen-hotspot.was-touched,
+.dorm-hotspot.was-touched,
+.krasnoyarsk-hotspot.was-touched {
+  animation:
+    locationTouch
+    0.4s
+    ease-out;
+}
+
+
+@keyframes locationTouch {
+
+  0% {
+    filter:
+      brightness(1);
+  }
+
+  45% {
+    filter:
+      brightness(1.035)
+      saturate(1.015);
+  }
+
+  100% {
+    filter:
+      brightness(1);
+  }
+
+}
+
+
+/* =========================================================
+   КООРДИНАТЫ НГТУ
+========================================================= */
+
+
+/* Рябина */
+
+.hotspot-rowan {
+  left: 5%;
+  top: 2%;
+
+  width: 31%;
+  height: 22%;
+
+  border-radius: 18%;
+}
+
+
+/* Рюкзак */
+
+.hotspot-backpack {
+  left: 3%;
+  top: 31%;
+
+  width: 16%;
+  height: 24%;
+}
+
+
+/* Кофе */
+
+.hotspot-coffee {
+  left: 22%;
+  top: 45%;
+
+  width: 7%;
+  height: 15%;
+}
+
+
+/* Стопка книг */
+
+.hotspot-books {
+  left: 3%;
+  top: 55%;
+
+  width: 16%;
+  height: 15%;
+
+  border-radius: 16%;
+}
+
+
+/* Лист с записями */
+
+.hotspot-notes {
+  left: 15%;
+  top: 65%;
+
+  width: 16%;
+  height: 9%;
+
+  border-radius: 12%;
+}
+
+
+/* Красный диплом */
+
+.hotspot-diploma {
+  left: 30%;
+  top: 61%;
+
+  width: 15%;
+  height: 15%;
+
+  border-radius: 10%;
+}
+
+
+/* Открытая тетрадь */
+
+.hotspot-notebook {
+  left: 47%;
+  top: 58%;
+
+  width: 24%;
+  height: 18%;
+
+  border-radius: 13%;
+}
+
+
+/* Ручка */
+
+.hotspot-pen {
+  left: 61%;
+  top: 68%;
+
+  width: 10%;
+  height: 4%;
+
+  border-radius: 35%;
+}
+
+
+/* Шарф */
+
+.hotspot-scarf {
+  left: 76%;
+  top: 58%;
+
+  width: 19%;
+  height: 19%;
+
+  border-radius: 18%;
+}
+
+
+/* Корпус НГТУ */
+
+.hotspot-ngtu {
+  left: 42%;
+  top: 8%;
+
+  width: 47%;
+  height: 39%;
+
+  border-radius: 6%;
+}
+
+
+/* Дорожка */
+
+.hotspot-path {
+  left: 47%;
+  top: 51%;
+
+  width: 35%;
+  height: 5%;
+
+  border-radius: 25%;
+}
+
+
+/* =========================================================
+   НОВОСИБИРСК — КНОПКА ПЕРЕХОДА В ОБЩЕЖИТИЕ
+========================================================= */
+
+.novosibirsk-dorm-link {
+  position: absolute;
+
+  right: 4.5%;
+  bottom: 17.5%;
+
+  z-index: 36;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding:
+    9px 16px 10px;
+
+  border:
+    1px solid
+    rgba(126, 78, 28, 0.46);
+
+  border-radius: 8px;
+
+  color: #4a2a16;
+
+  background:
+    rgba(235, 203, 137, 0.93);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 14px;
+  font-style: italic;
+
+  letter-spacing: 0.03em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 14px
+    rgba(36, 16, 7, 0.18),
+    inset 0 0 14px
+    rgba(255, 239, 191, 0.26);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.novosibirsk-dorm-link:hover {
+  transform:
+    translateX(4px);
+
+  background:
+    rgba(242, 215, 158, 0.98);
+
+  box-shadow:
+    0 5px 17px
+    rgba(36, 16, 7, 0.22),
+    inset 0 0 16px
+    rgba(255, 239, 191, 0.32);
+}
+
+
+.novosibirsk-dorm-link:disabled {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   ОБЩЕЖИТИЕ — КООРДИНАТЫ
+========================================================= */
+
+
+/* Саша — слева */
+
+.dorm-hotspot-sasha {
+  left: 28%;
+  top: 27%;
+
+  width: 23%;
+  height: 39%;
+
+  border-radius: 30%;
+}
+
+
+/* Рита — справа */
+
+.dorm-hotspot-rita {
+  left: 52%;
+  top: 24%;
+
+  width: 25%;
+  height: 47%;
+
+  border-radius: 30%;
+}
+
+
+/* Носки с коровами */
+
+.dorm-hotspot-socks {
+  left: 76%;
+  top: 11%;
+
+  width: 18%;
+  height: 43%;
+
+  border-radius: 14%;
+}
+
+
+/* Еда на столе */
+
+.dorm-hotspot-food {
+  left: 26%;
+  top: 57%;
+
+  width: 31%;
+  height: 18%;
+
+  border-radius: 14%;
+}
+
+
+/* Горчица возле еды */
+
+.dorm-hotspot-mustard {
+  left: 36%;
+  top: 69%;
+
+  width: 7%;
+  height: 6%;
+
+  border-radius: 20%;
+}
+
+
+/* Телефон */
+
+.dorm-hotspot-phone {
+  left: 43%;
+  top: 69%;
+
+  width: 9%;
+  height: 6%;
+
+  border-radius: 12%;
+}
+
+
+/* Тетради / конспекты */
+
+.dorm-hotspot-study {
+  left: 38%;
+  top: 66%;
+
+  width: 22%;
+  height: 11%;
+
+  border-radius: 12%;
+}
+
+
+/* Нижняя кровать справа */
+
+.dorm-hotspot-bed {
+  left: 75%;
+  top: 43%;
+
+  width: 20%;
+  height: 25%;
+
+  border-radius: 12%;
+}
+
+
+/* Обувь / коробка / вещи справа */
+
+.dorm-hotspot-shoes {
+  left: 88%;
+  top: 62%;
+
+  width: 9%;
+  height: 16%;
+
+  border-radius: 14%;
+}
+
+
+/* =========================================================
+   ВОЗВРАТ ИЗ ОБЩЕЖИТИЯ К НГТУ
+========================================================= */
+
+.dorm-return {
+  z-index: 80;
+}
+
+
+/* =========================================================
+   КООРДИНАТЫ НОВОГО УРЕНГОЯ
+========================================================= */
+
+
+/* Рита */
+
+.novy-hotspot-rita {
+  left: 39%;
+  top: 18%;
+
+  width: 21%;
+  height: 44%;
+
+  border-radius: 30%;
+}
+
+
+/* Ноутбук */
+
+.novy-hotspot-laptop {
+  left: 60%;
+  top: 49%;
+
+  width: 20%;
+  height: 21%;
+
+  border-radius: 9%;
+}
+
+
+/* Блокнот */
+
+.novy-hotspot-notebook {
+  left: 29%;
+  top: 69%;
+
+  width: 20%;
+  height: 8%;
+
+  border-radius: 10%;
+}
+
+
+/* Кружка */
+
+.novy-hotspot-mug {
+  left: 44%;
+  top: 63%;
+
+  width: 7%;
+  height: 9%;
+}
+
+
+/* Телефон */
+
+.novy-hotspot-phone {
+  left: 80%;
+  top: 70%;
+
+  width: 10%;
+  height: 5%;
+
+  border-radius: 12%;
+}
+
+
+/* Стакан с ручками */
+
+.novy-hotspot-pens {
+  left: 90%;
+  top: 56%;
+
+  width: 6%;
+  height: 15%;
+}
+
+
+/* Книги / ежедневники */
+
+.novy-hotspot-books {
+  left: 81%;
+  top: 64%;
+
+  width: 8%;
+  height: 6%;
+
+  border-radius: 8%;
+}
+
+
+/* Растения */
+
+.novy-hotspot-plants {
+  left: 4%;
+  top: 11%;
+
+  width: 17%;
+  height: 44%;
+
+  border-radius: 16%;
+}
+
+
+/* Дверь */
+
+.novy-hotspot-door {
+  left: 86%;
+  top: 20%;
+
+  width: 9%;
+  height: 34%;
+
+  border-radius: 5%;
+}
+
+
+/* Стойка / рабочее пространство */
+
+.novy-hotspot-workplace {
+  left: 29%;
+  top: 32%;
+
+  width: 43%;
+  height: 14%;
+
+  border-radius: 8%;
+}
+
+
+/* =========================================================
+   КООРДИНАТЫ ТЮМЕНИ
+========================================================= */
+
+
+/* Айнур */
+
+.tyumen-hotspot-aynur {
+  left: 15%;
+  top: 20%;
+
+  width: 18%;
+  height: 39%;
+}
+
+
+/* Рита */
+
+.tyumen-hotspot-rita {
+  left: 31%;
+  top: 27%;
+
+  width: 24%;
+  height: 34%;
+}
+
+
+/* Телефон */
+
+.tyumen-hotspot-phone {
+  left: 41%;
+  top: 70%;
+
+  width: 8%;
+  height: 5%;
+
+  border-radius: 12%;
+}
+
+
+/* Макароны */
+
+.tyumen-hotspot-pasta {
+  left: 43%;
+  top: 62%;
+
+  width: 20%;
+  height: 8%;
+
+  border-radius: 15%;
+}
+
+
+/* Маски */
+
+.tyumen-hotspot-masks {
+  left: 54%;
+  top: 68%;
+
+  width: 13%;
+  height: 7%;
+
+  border-radius: 10%;
+}
+
+
+/* Сэндвич */
+
+.tyumen-hotspot-sandwich {
+  left: 74%;
+  top: 63%;
+
+  width: 10%;
+  height: 8%;
+
+  border-radius: 15%;
+}
+
+
+/* Пакет */
+
+.tyumen-hotspot-bag {
+  left: 70%;
+  top: 57%;
+
+  width: 10%;
+  height: 10%;
+
+  border-radius: 12%;
+}
+
+
+/* Пульт */
+
+.tyumen-hotspot-remote {
+  left: 77%;
+  top: 70%;
+
+  width: 8%;
+  height: 4%;
+
+  border-radius: 20%;
+}
+
+/* =========================================================
+   КООРДИНАТЫ КРАСНОЯРСКА
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   ПАРЕНЬ СЛЕВА
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-man-left {
+  left: 15%;
+  top: 33%;
+
+  width: 15%;
+  height: 34%;
+
+  border-radius: 30%;
+}
+
+
+/* ---------------------------------------------------------
+   ПАРЕНЬ У КОСТРОВИЩА
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-man-center {
+  left: 32%;
+  top: 31%;
+
+  width: 13%;
+  height: 31%;
+
+  border-radius: 30%;
+}
+
+
+/* ---------------------------------------------------------
+   САША
+
+   Девушка в зелёной рубашке,
+   спереди по центру.
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-sasha {
+  left: 42%;
+  top: 36%;
+
+  width: 19%;
+  height: 43%;
+
+  border-radius: 30%;
+}
+
+
+/* ---------------------------------------------------------
+   РИТА
+
+   Девушка справа спереди.
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-rita {
+  left: 59%;
+  top: 35%;
+
+  width: 20%;
+  height: 45%;
+
+  border-radius: 30%;
+}
+
+
+/* ---------------------------------------------------------
+   ОБЛЕПИХА
+
+   Большой куст в левом нижнем углу.
+   Открывает «Карманный урожай».
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-sea-buckthorn {
+  left: 0.5%;
+  top: 46%;
+
+  width: 17%;
+  height: 35%;
+
+  border-radius: 20%;
+}
+
+
+/* ---------------------------------------------------------
+   ЧЁРНЫЙ КОТ
+
+   Сидит справа на деревянной площадке.
+   Открывает «Местный житель».
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-cat {
+  left: 88%;
+  top: 40%;
+
+  width: 7%;
+  height: 16%;
+
+  border-radius: 35%;
+}
+
+
+/* ---------------------------------------------------------
+   КОСТРОВИЩЕ
+
+   Берёзовые брёвна за людьми.
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-firepit {
+  left: 26%;
+  top: 52%;
+
+  width: 20%;
+  height: 15%;
+
+  border-radius: 35%;
+}
+
+
+/* ---------------------------------------------------------
+   ВОДА
+
+   Видна между деревьями на заднем плане.
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-water {
+  left: 27%;
+  top: 29%;
+
+  width: 34%;
+  height: 13%;
+
+  border-radius: 15%;
+}
+
+
+/* ---------------------------------------------------------
+   ТЕРМОС
+
+   Справа от Риты.
+--------------------------------------------------------- */
+
+.krasnoyarsk-hotspot-thermos {
+  left: 79%;
+  top: 63%;
+
+  width: 5%;
+  height: 14%;
+
+  border-radius: 20%;
+}
+
+
+/* =========================================================
+   РЕПЛИКИ НА НИЖНЕМ ПЕРГАМЕНТЕ
+========================================================= */
+
+.location-dialogue {
+  position: absolute;
+
+  left: 50%;
+  bottom: 3.7%;
+
+  width: 77%;
+
+  transform:
+    translate(-50%, 8px);
+
+  z-index: 30;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 12%;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.42s ease,
+    transform 0.42s ease;
+}
+
+
+.location-dialogue.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0);
+}
+
+
+.location-dialogue__line {
+  max-width: 90%;
+
+  color: #482319;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(16px, 1.45vw, 25px);
+
+  font-style: italic;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.01em;
+
+  text-shadow:
+    0 1px 0
+    rgba(255, 230, 177, 0.25);
+}
+
+
+/* =========================================================
+   НАХОДКА ДЛЯ КНИГИ
+========================================================= */
+
+.location-collection-found {
+  position: absolute;
+
+  left: 50%;
+  top: 8%;
+
+  z-index: 65;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 220px;
+
+  padding:
+    13px 30px 15px;
+
+  transform:
+    translate(-50%, -13px)
+    scale(0.97);
+
+  border:
+    1px solid
+    rgba(120, 74, 31, 0.48);
+
+  border-radius: 8px;
+
+  background:
+    rgba(229, 198, 137, 0.94);
+
+  box-shadow:
+    0 7px 25px
+    rgba(34, 17, 7, 0.30),
+    0 0 30px
+    rgba(224, 169, 66, 0.18);
+
+  color: #4a2118;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  text-align: center;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+
+.location-collection-found.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+
+.location-collection-found__small {
+  font-size:
+    clamp(10px, 0.78vw, 13px);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.15em;
+
+  opacity: 0.68;
+}
+
+
+.location-collection-found__title {
+  margin-top: 5px;
+
+  color: #6b351d;
+
+  font-size:
+    clamp(19px, 1.7vw, 29px);
+
+  font-style: italic;
+}
+
+
+/* =========================================================
+   РАЗБЛОКИРОВКА ЛОКАЦИИ
+========================================================= */
+
+.location-unlocked {
+  position: absolute;
+
+  left: 50%;
+  top: 8%;
+
+  transform:
+    translate(-50%, -12px);
+
+  z-index: 40;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  padding:
+    14px 34px 16px;
+
+  color: #4a2118;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  text-align: center;
+
+  background:
+    rgba(224, 192, 129, 0.88);
+
+  border:
+    1px solid
+    rgba(89, 42, 24, 0.42);
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 5px 22px
+    rgba(37, 17, 7, 0.25),
+    0 0 20px
+    rgba(231, 177, 72, 0.15);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+
+.location-unlocked.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0);
+}
+
+
+.location-unlocked__small {
+  font-size:
+    clamp(11px, 0.85vw, 15px);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.13em;
+
+  opacity: 0.72;
+}
+
+
+.location-unlocked__title {
+  margin-top: 4px;
+
+  font-size:
+    clamp(21px, 2vw, 34px);
+
+  font-style: italic;
+}
+
+
+/* =========================================================
+   ВЫХОД / ВОЗВРАТ
+========================================================= */
+
+.location-exit {
+  position: absolute;
+
+  left: 4%;
+  top: 5%;
+
+  z-index: 80;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    9px 14px;
+
+  border:
+    1px solid
+    rgba(78, 35, 22, 0.40);
+
+  border-radius: 8px;
+
+  background:
+    rgba(224, 192, 129, 0.80);
+
+  color: #482319;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 14px;
+
+  font-style: italic;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 14px
+    rgba(36, 16, 7, 0.20);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+
+.location-exit:hover {
+  transform:
+    translateX(-4px);
+
+  background:
+    rgba(235, 203, 137, 0.96);
+}
+
+
+.location-exit:disabled {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .location-dialogue {
+    width: 82%;
+    bottom: 3.5%;
+  }
+
+
+  .location-dialogue__line {
+    font-size: 15px;
+  }
+
+
+  .location-collection-found {
+    top: 7%;
+
+    min-width: 180px;
+
+    padding:
+      10px 20px 12px;
+  }
+
+
+  .novosibirsk-dorm-link {
+    right: 3%;
+    bottom: 15%;
+
+    padding:
+      8px 12px;
+
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================================
+   ОБЩЕЖИТИЕ — ВОСПОМИНАНИЯ САШИ
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   ОКНО
+
+   Воспоминание:
+   «Мы машины»
+--------------------------------------------------------- */
+
+.dorm-memory-window {
+  left: 39%;
+  top: 2%;
+
+  width: 27%;
+  height: 34%;
+
+  border-radius: 6%;
+}
+
+
+/* ---------------------------------------------------------
+   БОЛЬШОЙ БУМАЖНЫЙ ПАКЕТ НА СТОЛЕ
+
+   Воспоминание:
+   «Слишком толстые языки»
+--------------------------------------------------------- */
+
+.dorm-memory-bag {
+  left: 19%;
+  top: 53%;
+
+  width: 10%;
+  height: 17%;
+
+  border-radius: 12%;
+}
+
+
+/* ---------------------------------------------------------
+   КОСМЕТИКА СЛЕВА ОТ ЗЕРКАЛА
+
+   Воспоминание:
+   «Сюрприз удался»
+--------------------------------------------------------- */
+
+.dorm-memory-cosmetics {
+  left: 1.5%;
+  top: 66%;
+
+  width: 13%;
+  height: 11%;
+
+  border-radius: 14%;
+}

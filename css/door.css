@@ -1,0 +1,517 @@
+@import url(
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap'
+);
+
+
+/* =========================================
+   СЦЕНА ДВЕРИ
+========================================= */
+
+.door-scene {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background:
+    #050302;
+}
+
+
+/* =========================================
+   КАРТИНКА
+========================================= */
+
+.door-scene__art {
+  background-image:
+    url("../assets/door/castle-door.png");
+
+  z-index: 1;
+
+  animation:
+    doorAppear
+    1.5s ease forwards;
+}
+
+
+/* =========================================
+   ТЕНИ
+
+   Текст будет ВЫШЕ них.
+========================================= */
+
+.door-scene__shadow {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(15, 7, 2, 0.02) 0%,
+      rgba(7, 3, 1, 0.08) 42%,
+      rgba(0, 0, 0, 0.67) 100%
+    );
+}
+
+
+/* =========================================
+   ТЁПЛОЕ СВЕЧЕНИЕ ДВЕРИ
+========================================= */
+
+.door-scene__glow {
+  position: absolute;
+
+  left: 50%;
+  top: 52%;
+
+  width: 34vw;
+  height: 65vh;
+
+  max-width: 550px;
+
+  transform:
+    translate(-50%, -50%);
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(238, 171, 75, 0.13) 0%,
+      rgba(195, 106, 34, 0.045) 45%,
+      transparent 72%
+    );
+
+  animation:
+    doorGlow
+    4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ЗАКЛИНАНИЕ
+
+   Оно поверх ВСЕГО затемнения.
+========================================= */
+
+.door-spell {
+  position: absolute;
+
+  left: 50%;
+  bottom: 11%;
+
+  width:
+    min(650px, 70vw);
+
+  transform:
+    translateX(-50%);
+
+  z-index: 10;
+
+  text-align: center;
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    filter 0.7s ease;
+}
+
+
+/* =========================================
+   ПОДСКАЗКА
+========================================= */
+
+.door-spell__hint {
+  margin:
+    0
+    0
+    19px;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(18px, 1.45vw, 25px);
+
+  font-style: italic;
+  font-weight: 700;
+
+  letter-spacing:
+    0.035em;
+
+  color:
+    #d0a04b;
+
+  text-shadow:
+    0 0 5px rgba(223, 172, 80, 0.32),
+    0 1px 0 rgba(255, 232, 183, 0.12);
+}
+
+
+/* =========================================
+   ПОЛЕ
+========================================= */
+
+.door-spell__form {
+  width: 100%;
+
+  border-bottom:
+    2px solid rgba(208, 157, 71, 0.82);
+
+  box-shadow:
+    0 6px 12px -9px
+    rgba(225, 175, 85, 0.65);
+}
+
+
+/* =========================================
+   ТЕКСТ ЗАКЛИНАНИЯ
+========================================= */
+
+.door-spell__input {
+  display: block;
+
+  width: 100%;
+
+  padding:
+    10px 10px
+    12px;
+
+  border: 0;
+  outline: 0;
+
+  background:
+    transparent;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(20px, 1.6vw, 28px);
+
+  font-style: italic;
+  font-weight: 700;
+
+  text-align: center;
+
+  letter-spacing:
+    0.04em;
+
+  color:
+    #d8aa54;
+
+  caret-color:
+    #e8bf6c;
+
+  text-shadow:
+    0 0 7px rgba(220, 166, 72, 0.24);
+}
+
+
+.door-spell__input::placeholder {
+  color:
+    rgba(203, 151, 65, 0.7);
+}
+
+
+/* =========================================
+   НЕПРАВИЛЬНОЕ ЗАКЛИНАНИЕ
+========================================= */
+
+.door-spell__message {
+  min-height: 23px;
+
+  margin-top:
+    15px;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    16px;
+
+  font-style: italic;
+  font-weight: 600;
+
+  color:
+    #a44932;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+.door-spell__message.is-visible {
+  opacity: 1;
+}
+
+
+.door-spell.is-wrong
+.door-spell__form {
+  animation:
+    wrongSpell
+    0.42s ease;
+}
+
+
+/* =========================================
+   ПРАВИЛЬНОЕ ЗАКЛИНАНИЕ
+========================================= */
+
+.door-scene.is-unlocked
+.door-spell {
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(-8px);
+
+  filter:
+    blur(4px);
+}
+
+
+/* =========================================
+   МАГИЧЕСКАЯ ВСПЫШКА
+========================================= */
+
+.door-magic {
+  position: absolute;
+
+  left: 50%;
+  top: 51%;
+
+  width: 10px;
+  height: 10px;
+
+  z-index: 9;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transform:
+    translate(-50%, -50%);
+
+  background:
+    rgba(255, 213, 124, 0.8);
+
+  box-shadow:
+    0 0 20px rgba(255, 213, 124, 0.8),
+    0 0 60px rgba(226, 151, 53, 0.65),
+    0 0 120px rgba(226, 151, 53, 0.3);
+}
+
+
+.door-scene.is-unlocked
+.door-magic {
+  animation:
+    unlockMagic
+    1.3s ease forwards;
+}
+
+
+/* =========================================
+   КАРТИНКА ТОЖЕ СЛЕГКА ОЖИВАЕТ
+========================================= */
+
+.door-scene.is-unlocked
+.door-scene__art {
+  animation:
+    unlockedDoor
+    1.7s ease forwards;
+}
+
+
+/* =========================================
+   АНИМАЦИИ
+========================================= */
+
+@keyframes doorAppear {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.025);
+
+    filter:
+      brightness(0.55)
+      blur(3px);
+  }
+
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+
+    filter:
+      brightness(1)
+      blur(0);
+  }
+
+}
+
+
+@keyframes doorGlow {
+
+  0%,
+  100% {
+    opacity: 0.55;
+
+    transform:
+      translate(-50%, -50%)
+      scale(0.96);
+  }
+
+
+  50% {
+    opacity: 0.95;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.06);
+  }
+
+}
+
+
+@keyframes wrongSpell {
+
+  0% {
+    transform:
+      translateX(0);
+  }
+
+
+  25% {
+    transform:
+      translateX(-6px);
+  }
+
+
+  50% {
+    transform:
+      translateX(5px);
+  }
+
+
+  75% {
+    transform:
+      translateX(-3px);
+  }
+
+
+  100% {
+    transform:
+      translateX(0);
+  }
+
+}
+
+
+@keyframes unlockMagic {
+
+  0% {
+    opacity: 0;
+
+    width: 10px;
+    height: 10px;
+  }
+
+
+  25% {
+    opacity: 1;
+
+    width: 18px;
+    height: 18px;
+  }
+
+
+  60% {
+    opacity: 0.8;
+
+    width: 120px;
+    height: 120px;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    width: 420px;
+    height: 420px;
+  }
+
+}
+
+
+@keyframes unlockedDoor {
+
+  0% {
+    filter:
+      brightness(1);
+  }
+
+
+  45% {
+    filter:
+      brightness(1.18)
+      sepia(0.08);
+  }
+
+
+  100% {
+    filter:
+      brightness(1.04);
+  }
+
+}
+
+
+/* =========================================
+   МОБИЛЬНЫЙ
+========================================= */
+
+@media (max-width: 700px) {
+
+  .door-spell {
+    width: 78vw;
+
+    bottom: 9%;
+  }
+
+
+  .door-spell__hint {
+    font-size: 18px;
+  }
+
+
+  .door-spell__input {
+    font-size: 20px;
+  }
+
+}

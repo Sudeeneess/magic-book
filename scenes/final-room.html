@@ -1,0 +1,91 @@
+<section
+  class="scene final-room-scene"
+  id="finalRoomScene"
+>
+  <div class="scene__art final-room-scene__art">
+
+    <button
+      class="final-room-book"
+      id="finalRoomBook"
+      type="button"
+      aria-label="Открыть книгу"
+    ></button>
+
+    <!-- ТИХАЯ НАДПИСЬ -->
+    <div
+      class="final-room-whisper"
+      id="finalRoomWhisper"
+    >
+      Книга всё ещё открыта.
+    </div>
+
+    <div
+      class="family-found"
+      id="finalRoomFound"
+      aria-live="polite"
+    >
+      <div class="family-found__small">
+        Найден персонаж
+      </div>
+
+      <div class="family-found__title">
+        Рита
+      </div>
+    </div>
+
+    <button
+      class="final-scene-arrow final-scene-arrow--previous"
+      type="button"
+      data-final-room-nav="previous"
+      aria-label="Предыдущая финальная сцена"
+    >‹</button>
+
+    <button
+      class="final-scene-arrow final-scene-arrow--next"
+      type="button"
+      data-final-room-nav="next"
+      aria-label="Следующая финальная сцена"
+    >›</button>
+
+    <!-- ВРЕМЕННЫЕ ПЕРЕХОДЫ -->
+    <div class="final-room-dev-menu" hidden>
+
+      <button
+        type="button"
+        data-final-destination="final-family"
+      >
+        Семья
+      </button>
+
+      <button
+        type="button"
+        data-final-destination="final-sisters"
+      >
+        Мы с тобой
+      </button>
+
+      <button
+        type="button"
+        data-final-destination="final-shamil"
+      >
+        Рита и Шамиль
+      </button>
+
+      <button
+        type="button"
+        data-final-destination="congratulations"
+      >
+        Поздравления
+      </button>
+
+      <button
+        type="button"
+        data-final-destination="map"
+      >
+        Карта
+      </button>
+
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,189 @@
+<section class="scene location-scene novosibirsk-dorm-scene" id="novosibirskDormScene">
+
+  <div class="scene__art location-scene__art novosibirsk-dorm-scene__art">
+
+    <!-- Саша — персонаж открывается только здесь -->
+    <button
+      class="dorm-hotspot dorm-hotspot-sasha"
+      type="button"
+      data-reaction="Саша. Кажется, без неё эта глава выглядела бы совсем иначе."
+      data-collection-type="characters"
+      data-collection-id="sasha"
+      data-collection-title="Саша"
+      aria-label="Саша"
+    ></button>
+
+    <!-- Рита -->
+    <button
+      class="dorm-hotspot dorm-hotspot-rita"
+      type="button"
+      data-reaction="Кажется, где-то между учёбой, едой и великими идеями здесь проходила вполне обычная жизнь."
+      aria-label="Рита"
+    ></button>
+
+    <!-- Носки с коровами -->
+    <button
+      class="dorm-hotspot dorm-hotspot-socks"
+      type="button"
+      data-reaction="Высшая форма дружбы — одинаковые носки с коровами."
+      aria-label="Носки с коровами"
+    ></button>
+
+    <!-- Еда -->
+    <button
+      class="dorm-hotspot dorm-hotspot-food"
+      type="button"
+      data-reaction="Если деньги были хотя бы у одной — значит, технически они были у обеих."
+      aria-label="Еда"
+    ></button>
+
+    <!-- Горчица / хот-дог -->
+    <button
+      class="dorm-hotspot dorm-hotspot-mustard"
+      type="button"
+      data-reaction="Рите — побольше горчицы. Это важно."
+      aria-label="Горчица"
+    ></button>
+
+    <!-- Телефон -->
+    <button
+      class="dorm-hotspot dorm-hotspot-phone"
+      type="button"
+      data-reaction="Просили денег на пиво. Проедали в Hot Dog Master. Бизнес-модель была не до конца продумана."
+      aria-label="Телефон"
+    ></button>
+
+    <!-- Конспекты -->
+    <button
+      class="dorm-hotspot dorm-hotspot-study"
+      id="dormStudy"
+      type="button"
+      aria-label="Конспекты"
+    ></button>
+
+    <!-- Кровать -->
+    <button
+      class="dorm-hotspot dorm-hotspot-bed"
+      id="dormBed"
+      type="button"
+      aria-label="Кровать Риты"
+    ></button>
+
+    <!-- Обувь / коробка -->
+    <button
+      class="dorm-hotspot dorm-hotspot-shoes"
+      type="button"
+      data-reaction="Вышли вместе на стажировку. Во время стажировки вместе решили, что работать здесь не будем."
+      aria-label="Обувь"
+    ></button>
+
+
+    <!-- =========================================
+         ВОСПОМИНАНИЯ САШИ
+    ========================================== -->
+
+    <!-- Окно → Мы машины -->
+    <button
+      class="dorm-hotspot dorm-memory-window"
+      type="button"
+      data-reaction="Иногда достаточно просто довериться навигатору. Даже если он почему-то решил, что вы — машины."
+      data-collection-type="memories"
+      data-collection-id="we-are-cars"
+      data-collection-title="Мы машины"
+      aria-label="Окно — воспоминание"
+    ></button>
+
+    <!-- Бумажный пакет → Слишком толстые языки -->
+    <button
+      class="dorm-hotspot dorm-memory-bag"
+      type="button"
+      data-reaction="Проколоть языки не получилось. Зато деньги совершенно случайно нашли другое применение."
+      data-collection-type="memories"
+      data-collection-id="thick-tongues"
+      data-collection-title="Слишком толстые языки"
+      aria-label="Бумажный пакет — воспоминание"
+    ></button>
+
+    <!-- Косметика → Сюрприз удался -->
+    <button
+      class="dorm-hotspot dorm-memory-cosmetics"
+      type="button"
+      data-reaction="Некоторые сюрпризы особенно хорошо запоминаются тому, кого забыли предупредить."
+      data-collection-type="memories"
+      data-collection-id="birthday-surprise"
+      data-collection-title="Сюрприз удался"
+      aria-label="Косметика — воспоминание"
+    ></button>
+
+
+    <!-- =========================================
+         ДИАЛОГ
+    ========================================== -->
+
+    <div
+      class="location-dialogue"
+      id="novosibirskDormDialogue"
+      aria-live="polite"
+    >
+      <span
+        class="location-dialogue__line"
+        id="novosibirskDormDialogueText"
+      ></span>
+    </div>
+
+
+    <!-- =========================================
+         НАЙДЕНА КАРТОЧКА
+    ========================================== -->
+
+    <div
+      class="location-collection-found"
+      id="novosibirskDormCollectionFound"
+      aria-live="polite"
+    >
+      <span class="location-collection-found__small">
+        Книга сохранила
+      </span>
+
+      <span
+        class="location-collection-found__title"
+        id="novosibirskDormCollectionFoundTitle"
+      ></span>
+    </div>
+
+
+    <!-- =========================================
+         ПЕРВЫЙ ВХОД
+    ========================================== -->
+
+    <div
+      class="location-unlocked"
+      id="novosibirskDormUnlocked"
+    >
+      <span class="location-unlocked__small">
+        Страница открыта
+      </span>
+
+      <span class="location-unlocked__title">
+        Общежитие
+      </span>
+    </div>
+
+
+    <!-- =========================================
+         НАЗАД К НГТУ
+    ========================================== -->
+
+    <button
+      class="location-exit dorm-return"
+      id="novosibirskDormBack"
+      type="button"
+      aria-label="Вернуться к НГТУ"
+    >
+      <span>←</span>
+      <span>К НГТУ</span>
+    </button>
+
+  </div>
+
+</section>

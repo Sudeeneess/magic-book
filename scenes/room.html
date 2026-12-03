@@ -1,0 +1,56 @@
+<section
+  class="scene room-scene"
+  id="roomScene"
+>
+  <!-- Основной рисунок гостиной -->
+  <div class="scene__art room-scene__art"></div>
+
+  <!-- Лёгкое затемнение по краям -->
+  <div class="room-scene__vignette"></div>
+
+  <!--
+    Кликабельная область книги.
+
+    Координаты потом подгоним точно
+    под книгу на нашем рисунке.
+  -->
+  <button
+    class="magic-book"
+    id="magicBook"
+    type="button"
+    aria-label="Открыть книгу"
+  >
+    <span class="magic-book__glow"></span>
+    <span class="magic-book__spark magic-book__spark--1"></span>
+    <span class="magic-book__spark magic-book__spark--2"></span>
+    <span class="magic-book__spark magic-book__spark--3"></span>
+  </button>
+
+  <!-- Диалог -->
+  <div
+    class="room-dialogue"
+    id="roomDialogue"
+  >
+    <div
+      class="room-dialogue__text"
+      id="roomDialogueText"
+    ></div>
+
+    <button
+      class="room-dialogue__next"
+      id="roomDialogueNext"
+      type="button"
+      aria-label="Продолжить"
+    >
+      ›
+    </button>
+  </div>
+
+  <!-- Подсказка после окончания диалога -->
+  <div
+    class="book-hint"
+    id="bookHint"
+  >
+    Открой книгу
+  </div>
+</section>

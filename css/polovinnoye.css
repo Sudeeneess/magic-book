@@ -1,0 +1,642 @@
+.polovinnoye-scene {
+  background: #0c0705;
+}
+
+
+/* =========================================================
+   ОСНОВНАЯ ИЛЛЮСТРАЦИЯ
+========================================================= */
+
+.polovinnoye-scene__art {
+  position: relative;
+
+  background-image:
+    url("../assets/polovinnoye/grandma-room.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   ХОТСПОТЫ
+========================================================= */
+
+.polovinnoye-hotspot {
+  position: absolute;
+
+  z-index: 18;
+
+  display: block;
+
+  padding: 0;
+  border: none;
+
+  border-radius: 30%;
+
+  background: transparent;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    filter 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+
+/*
+  Хотспот не подсвечивает целую область.
+  При наведении предмет только совсем немного
+  становится светлее.
+*/
+
+.polovinnoye-hotspot:hover {
+  background: transparent;
+
+  box-shadow:
+    inset 0 0 10px
+    rgba(238, 178, 69, 0.025);
+
+  filter:
+    brightness(1.018)
+    saturate(1.01);
+}
+
+
+/*
+  Focus оставляем для клавиатуры.
+*/
+
+.polovinnoye-hotspot:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(246, 202, 111, 0.14);
+
+  filter:
+    brightness(1.025);
+}
+
+
+/*
+  Очень слабый отклик после клика.
+*/
+
+.polovinnoye-hotspot.was-touched {
+  animation:
+    polovinnoyeTouch
+    0.4s
+    ease-out;
+}
+
+
+@keyframes polovinnoyeTouch {
+
+  0% {
+    filter:
+      brightness(1);
+  }
+
+  45% {
+    filter:
+      brightness(1.035)
+      saturate(1.015);
+  }
+
+  100% {
+    filter:
+      brightness(1);
+  }
+
+}
+
+
+/* =========================================================
+   КООРДИНАТЫ
+
+   Под изображение grandma-room.png
+   1586 × 992
+========================================================= */
+
+
+/* Максик — рыжая фигурка на верхней полке */
+
+.hotspot-max {
+  left: 5%;
+  top: 17%;
+
+  width: 8%;
+  height: 12%;
+}
+
+
+/* Бабушка Зоя */
+
+.hotspot-grandma {
+  left: 80%;
+  top: 24%;
+
+  width: 16%;
+  height: 34%;
+
+  border-radius: 30%;
+}
+
+
+/* Икона */
+
+.hotspot-icon {
+  left: 73%;
+  top: 9%;
+
+  width: 10%;
+  height: 19%;
+
+  border-radius: 7%;
+}
+
+
+/* Окно */
+
+.hotspot-window {
+  left: 39%;
+  top: 5%;
+
+  width: 26%;
+  height: 37%;
+
+  border-radius: 6%;
+}
+
+
+/* Форма */
+
+.hotspot-uniform {
+  left: 26%;
+  top: 42%;
+
+  width: 13%;
+  height: 21%;
+
+  border-radius: 20%;
+}
+
+
+/* Ваза с черёмухой / юргой */
+
+.hotspot-vase {
+  left: 13%;
+  top: 32%;
+
+  width: 10%;
+  height: 18%;
+}
+
+
+/* Герань */
+
+.hotspot-geranium {
+  left: 50%;
+  top: 28%;
+
+  width: 11%;
+  height: 12%;
+}
+
+
+/* Батареи */
+
+.hotspot-pipes {
+  left: 40%;
+  top: 45%;
+
+  width: 36%;
+  height: 12%;
+
+  border-radius: 12%;
+}
+
+
+/* Дымка */
+
+.hotspot-dymka {
+  left: 69%;
+  top: 46%;
+
+  width: 15%;
+  height: 12%;
+}
+
+
+/* Носки на кровати */
+
+.hotspot-socks {
+  left: 73%;
+  top: 56%;
+
+  width: 11%;
+  height: 9%;
+}
+
+
+/* Карты на столе */
+
+.hotspot-cards {
+  left: 18%;
+  top: 49%;
+
+  width: 10%;
+  height: 8%;
+
+  border-radius: 12%;
+}
+
+
+/* Разноцветный круг на стуле */
+
+.hotspot-chair {
+  left: 22%;
+  top: 64%;
+
+  width: 15%;
+  height: 12%;
+}
+
+
+/* =========================================================
+   РЕПЛИКА НА ПЕРГАМЕНТЕ
+========================================================= */
+
+.polovinnoye-intro {
+  position: absolute;
+
+  left: 50%;
+  bottom: 4.4%;
+
+  width: 76%;
+
+  transform:
+    translate(-50%, 8px);
+
+  z-index: 30;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-height: 11%;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.42s ease,
+    transform 0.42s ease;
+}
+
+
+.polovinnoye-intro.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0);
+}
+
+
+.polovinnoye-intro__line {
+  max-width: 90%;
+
+  color: #482319;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(17px, 1.55vw, 27px);
+
+  font-style: italic;
+
+  line-height: 1.45;
+
+  letter-spacing:
+    0.015em;
+
+  text-shadow:
+    0 1px 0
+    rgba(255, 230, 177, 0.25);
+}
+
+
+/* =========================================================
+   КНИГА СОХРАНИЛА
+========================================================= */
+
+.collection-found {
+  position: absolute;
+
+  left: 50%;
+  top: 8%;
+
+  z-index: 65;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 220px;
+
+  padding:
+    13px 30px 15px;
+
+  transform:
+    translate(-50%, -13px)
+    scale(0.97);
+
+  border:
+    1px solid
+    rgba(120, 74, 31, 0.48);
+
+  /*
+    Теперь обычная прямоугольная
+    пергаментная карточка.
+  */
+  border-radius: 8px;
+
+  background:
+    rgba(229, 198, 137, 0.94);
+
+  box-shadow:
+    0 7px 25px
+    rgba(34, 17, 7, 0.30),
+    0 0 22px
+    rgba(224, 169, 66, 0.10);
+
+  color: #4a2118;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  text-align: center;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+
+.collection-found.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+
+.collection-found__small {
+  font-size:
+    clamp(10px, 0.78vw, 13px);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.15em;
+
+  opacity: 0.68;
+}
+
+
+.collection-found__title {
+  margin-top: 5px;
+
+  color: #6b351d;
+
+  font-size:
+    clamp(19px, 1.7vw, 29px);
+
+  font-style: italic;
+}
+
+
+/* =========================================================
+   ПЕРВЫЙ ВХОД
+========================================================= */
+
+.memory-unlocked {
+  position: absolute;
+
+  left: 50%;
+  top: 8%;
+
+  transform:
+    translate(-50%, -12px);
+
+  z-index: 60;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding:
+    14px 34px 16px;
+
+  color: #4a2118;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  text-align: center;
+
+  background:
+    rgba(224, 192, 129, 0.92);
+
+  border:
+    1px solid
+    rgba(89, 42, 24, 0.42);
+
+  /*
+    Та же форма, что у уведомления
+    о найденной карточке.
+  */
+  border-radius: 8px;
+
+  box-shadow:
+    0 5px 22px
+    rgba(37, 17, 7, 0.25),
+    0 0 18px
+    rgba(231, 177, 72, 0.10);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+
+.memory-unlocked.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0);
+}
+
+
+.memory-unlocked__small {
+  font-size:
+    clamp(11px, 0.85vw, 15px);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.13em;
+
+  opacity: 0.72;
+}
+
+
+.memory-unlocked__title {
+  margin-top: 4px;
+
+  font-size:
+    clamp(21px, 2vw, 34px);
+
+  font-style: italic;
+}
+
+
+/* =========================================================
+   ВОЗВРАТ НА КАРТУ
+========================================================= */
+
+.scene-exit {
+  position: absolute;
+
+  left: 4%;
+  top: 5%;
+
+  z-index: 80;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 44px;
+  min-height: 44px;
+
+  padding:
+    8px 13px;
+
+  border:
+    1px solid
+    rgba(78, 35, 22, 0.40);
+
+  border-radius: 30px;
+
+  background:
+    rgba(224, 192, 129, 0.78);
+
+  color: #482319;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 14px
+    rgba(36, 16, 7, 0.20);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.scene-exit__arrow {
+  font-size: 24px;
+
+  line-height: 1;
+}
+
+
+.scene-exit__text {
+  font-size: 14px;
+
+  font-style: italic;
+}
+
+
+.scene-exit:hover {
+  transform:
+    translateX(-4px);
+
+  background:
+    rgba(235, 203, 137, 0.94);
+
+  box-shadow:
+    0 4px 18px
+    rgba(226, 167, 66, 0.28);
+}
+
+
+.scene-exit:disabled {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .polovinnoye-intro {
+    width: 82%;
+
+    bottom: 4.2%;
+  }
+
+
+  .polovinnoye-intro__line {
+    font-size: 16px;
+  }
+
+
+  .collection-found {
+    top: 7%;
+
+    min-width: 180px;
+
+    padding:
+      10px 20px 12px;
+  }
+
+
+  .scene-exit__text {
+    display: none;
+  }
+
+}

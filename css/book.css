@@ -1,0 +1,782 @@
+@import url(
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap'
+);
+
+
+/* =========================================
+   СЦЕНА КНИГИ
+========================================= */
+
+.book-scene {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background: #070301;
+}
+
+
+/* =========================================
+   ИЛЛЮСТРАЦИЯ
+========================================= */
+
+.book-scene__art {
+  z-index: 1;
+
+  background-image:
+    url("../assets/book/open-book.png");
+}
+
+
+/* =========================================
+   ВИНЬЕТКА
+========================================= */
+
+.book-scene__vignette {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 42%,
+      rgba(20, 8, 2, 0.06) 65%,
+      rgba(3, 1, 0, 0.5) 100%
+    );
+}
+
+
+/* =========================================
+   СВЕЧЕНИЕ СЛОЖЕННОЙ КАРТЫ
+
+   Оно находится примерно там,
+   где карта лежит на книге.
+========================================= */
+
+.book-scene__map-glow {
+  position: absolute;
+
+  left: 50%;
+  top: 38%;
+
+  z-index: 4;
+
+  width: 25%;
+  height: 39%;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 45%;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(247, 200, 105, 0.28) 0%,
+      rgba(220, 141, 48, 0.12) 42%,
+      transparent 72%
+    );
+
+  filter:
+    blur(10px);
+
+  animation:
+    mapBreathing
+    3.2s ease-in-out infinite;
+}
+
+
+/*
+  Через JS мы включим свечение,
+  когда сцена полностью появится.
+*/
+
+.book-scene.is-awake
+.book-scene__map-glow {
+  opacity: 1;
+}
+
+
+/* =========================================
+   НИЖНИЙ ДИАЛОГ
+========================================= */
+
+.book-dialogue {
+  position: absolute;
+
+  left: 50%;
+  bottom: 3.8%;
+
+  z-index: 20;
+
+  width: min(1000px, 72vw);
+  min-height: 120px;
+
+  transform:
+    translateX(-50%);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    12px 70px
+    14px;
+
+  text-align: center;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+
+/* =========================================
+   ТЕКСТ
+========================================= */
+
+.book-dialogue__text {
+  margin:
+    0
+    0
+    8px;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(18px, 1.4vw, 25px);
+
+  line-height: 1.2;
+
+  font-style: italic;
+  font-weight: 700;
+
+  letter-spacing:
+    0.025em;
+
+  color:
+    #34160c;
+
+  text-shadow:
+    0 1px 0
+    rgba(255, 229, 174, 0.25);
+
+  animation:
+    bookTextAppear
+    1.2s ease;
+}
+
+
+/* =========================================
+   ФОРМА КЛЯТВЫ
+========================================= */
+
+.book-oath {
+  width: min(690px, 80%);
+
+  margin-top: 3px;
+
+  border-bottom:
+    1px solid rgba(89, 42, 21, 0.55);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+.book-oath:focus-within {
+  border-color:
+    rgba(116, 55, 24, 0.9);
+
+  box-shadow:
+    0 8px 10px -11px
+    rgba(73, 28, 10, 0.8);
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.book-oath__input {
+  display: block;
+
+  width: 100%;
+
+  padding:
+    5px 8px
+    7px;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(17px, 1.25vw, 22px);
+
+  font-style: italic;
+  font-weight: 700;
+
+  letter-spacing:
+    0.025em;
+
+  text-align: center;
+
+  color:
+    #241008;
+
+  caret-color:
+    #6f311a;
+}
+
+
+.book-oath__input::placeholder {
+  color:
+    rgba(76, 35, 18, 0.58);
+}
+
+
+/* =========================================
+   СООБЩЕНИЕ ОБ ОШИБКЕ
+========================================= */
+
+.book-oath__message {
+  min-height: 18px;
+
+  margin:
+    6px
+    0
+    0;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size: 15px;
+
+  font-style: italic;
+  font-weight: 600;
+
+  color:
+    #7c281c;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.35s ease;
+}
+
+
+.book-oath__message.is-visible {
+  opacity: 1;
+}
+
+
+/* =========================================
+   НЕПРАВИЛЬНАЯ КЛЯТВА
+========================================= */
+
+.book-dialogue.is-wrong
+.book-oath {
+  animation:
+    wrongOath
+    0.4s ease;
+}
+
+
+/* =========================================
+   ПРАВИЛЬНАЯ КЛЯТВА
+========================================= */
+
+.book-scene.is-accepted
+.book-dialogue {
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(10px);
+}
+
+
+.book-scene.is-accepted
+.book-scene__map-glow {
+  animation:
+    acceptedMapGlow
+    1.7s ease forwards;
+}
+
+
+/* =========================================
+   ЧАСТИЦЫ
+========================================= */
+
+.book-particles {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 5;
+
+  pointer-events: none;
+}
+
+
+.book-particle {
+  position: absolute;
+
+  left: 50%;
+  top: 39%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background:
+    #f5d894;
+
+  box-shadow:
+    0 0 7px #f4c66b,
+    0 0 15px rgba(236, 165, 68, 0.7);
+
+  opacity: 0;
+}
+
+
+.book-scene.is-awake
+.book-particle--1 {
+  animation:
+    floatingSpark1
+    3.4s ease-in-out infinite;
+}
+
+
+.book-scene.is-awake
+.book-particle--2 {
+  animation:
+    floatingSpark2
+    4s 0.6s ease-in-out infinite;
+}
+
+
+.book-scene.is-awake
+.book-particle--3 {
+  animation:
+    floatingSpark3
+    3.6s 1.1s ease-in-out infinite;
+}
+
+
+.book-scene.is-awake
+.book-particle--4 {
+  animation:
+    floatingSpark4
+    4.3s 1.5s ease-in-out infinite;
+}
+
+
+.book-scene.is-awake
+.book-particle--5 {
+  animation:
+    floatingSpark5
+    3.8s 2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ФИНАЛЬНЫЙ СВЕТ
+========================================= */
+
+.book-transition-light {
+  position: absolute;
+
+  left: 50%;
+  top: 39%;
+
+  z-index: 100;
+
+  width: 10px;
+  height: 10px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 239, 191, 1) 0%,
+      rgba(247, 196, 101, 0.98) 24%,
+      rgba(207, 123, 38, 0.88) 50%,
+      rgba(104, 49, 17, 0.45) 72%,
+      transparent 100%
+    );
+
+  box-shadow:
+    0 0 50px rgba(255, 215, 132, 0.9),
+    0 0 120px rgba(229, 151, 59, 0.75);
+}
+
+
+.book-transition-light.is-active {
+  animation:
+    fillScreenWithMagic
+    2.2s
+    cubic-bezier(.45,.02,.15,1)
+    forwards;
+}
+
+
+/* =========================================
+   АНИМАЦИИ
+========================================= */
+
+@keyframes bookTextAppear {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(5px);
+
+    filter:
+      blur(2px);
+  }
+
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+    filter:
+      blur(0);
+  }
+
+}
+
+
+@keyframes mapBreathing {
+
+  0%,
+  100% {
+    opacity: 0.35;
+
+    transform:
+      translate(-50%, -50%)
+      scale(0.94);
+  }
+
+
+  50% {
+    opacity: 0.85;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.06);
+  }
+
+}
+
+
+@keyframes wrongOath {
+
+  0% {
+    transform:
+      translateX(0);
+  }
+
+
+  25% {
+    transform:
+      translateX(-5px);
+  }
+
+
+  50% {
+    transform:
+      translateX(5px);
+  }
+
+
+  75% {
+    transform:
+      translateX(-3px);
+  }
+
+
+  100% {
+    transform:
+      translateX(0);
+  }
+
+}
+
+
+@keyframes acceptedMapGlow {
+
+  0% {
+    opacity: 0.5;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+
+  45% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.15);
+  }
+
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.45);
+  }
+
+}
+
+
+@keyframes floatingSpark1 {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-90px, 45px)
+      scale(0.4);
+  }
+
+
+  35% {
+    opacity: 1;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(-125px, -85px)
+      scale(1);
+  }
+
+}
+
+
+@keyframes floatingSpark2 {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(75px, 50px)
+      scale(0.5);
+  }
+
+
+  30% {
+    opacity: 0.9;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(120px, -95px)
+      scale(1.1);
+  }
+
+}
+
+
+@keyframes floatingSpark3 {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-15px, 30px)
+      scale(0.3);
+  }
+
+
+  35% {
+    opacity: 1;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(10px, -115px)
+      scale(0.9);
+  }
+
+}
+
+
+@keyframes floatingSpark4 {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(-140px, 20px)
+      scale(0.4);
+  }
+
+
+  40% {
+    opacity: 0.8;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(-175px, -70px)
+      scale(1);
+  }
+
+}
+
+
+@keyframes floatingSpark5 {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(130px, 30px)
+      scale(0.4);
+  }
+
+
+  40% {
+    opacity: 1;
+  }
+
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate(160px, -80px)
+      scale(1);
+  }
+
+}
+
+
+@keyframes fillScreenWithMagic {
+
+  0% {
+    opacity: 0;
+
+    width: 10px;
+    height: 10px;
+  }
+
+
+  20% {
+    opacity: 1;
+
+    width: 70px;
+    height: 70px;
+  }
+
+
+  55% {
+    opacity: 1;
+
+    width: 65vmax;
+    height: 65vmax;
+  }
+
+
+  100% {
+    opacity: 1;
+
+    width: 220vmax;
+    height: 220vmax;
+  }
+
+}
+
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 700px) {
+
+  .book-dialogue {
+    width: 88vw;
+
+    bottom: 3%;
+
+    padding:
+      10px 40px
+      12px;
+  }
+
+
+  .book-dialogue__text {
+    font-size: 18px;
+  }
+
+
+  .book-oath {
+    width: 90%;
+  }
+
+
+  .book-oath__input {
+    font-size: 17px;
+  }
+
+}

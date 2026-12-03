@@ -1,0 +1,181 @@
+<section class="scene location-scene novy-urengoy-scene" id="novyUrengoyScene">
+
+  <div class="scene__art location-scene__art novy-urengoy-scene__art">
+
+    <!-- =====================================================
+         РИТА
+    ====================================================== -->
+
+    <button
+      class="novy-hotspot novy-hotspot-rita"
+      type="button"
+      data-reaction="А тебя пока не трогаем. До тебя карта ещё доберётся."
+      aria-label="Рита"
+    ></button>
+
+
+    <!-- =====================================================
+         РАБОЧИЙ СТОЛ
+    ====================================================== -->
+
+    <!-- Ноутбук: у него отдельная многоразовая реакция -->
+    <button
+      class="novy-hotspot novy-hotspot-laptop"
+      id="novyLaptop"
+      type="button"
+      aria-label="Ноутбук"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-notebook"
+      type="button"
+      data-reaction="Если записать все дела в блокнот, их ведь автоматически становится меньше?"
+      aria-label="Блокнот"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-mug"
+      type="button"
+      data-reaction="Рабочее топливо."
+      aria-label="Кружка"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-phone"
+      type="button"
+      data-reaction="Не трогаем. Вдруг там опять что-то рабочее."
+      aria-label="Телефон"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-pens"
+      type="button"
+      data-reaction="Почему на любой работе ручек всегда либо двадцать, либо ни одной?"
+      aria-label="Стакан с ручками"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-books"
+      type="button"
+      data-reaction="Кажется, где-то между всеми этими делами ты незаметно научилась разбираться во всём сразу."
+      aria-label="Книги"
+    ></button>
+
+
+    <!-- =====================================================
+         ПРОСТРАНСТВО
+    ====================================================== -->
+
+    <button
+      class="novy-hotspot novy-hotspot-plants"
+      type="button"
+      data-reaction="Так… кто здесь отвечает за то, чтобы они всё ещё были живы?"
+      aria-label="Растения"
+    ></button>
+
+
+    <button
+      class="novy-hotspot novy-hotspot-door"
+      type="button"
+      data-reaction="За этой дверью наверняка находится ещё одна задача."
+      aria-label="Дверь"
+    ></button>
+
+
+    <!-- =====================================================
+         КСЮША + РАБОЧАЯ ГЛАВА
+    ====================================================== -->
+
+    <button
+      class="novy-hotspot novy-hotspot-workplace"
+      type="button"
+
+      data-reaction="Забавно, сколько всего иногда начинается с одного человека, который однажды говорит: «А приходи к нам»."
+
+      data-collection-type="characters"
+      data-collection-id="ksyusha"
+      data-collection-title="Ксюша"
+
+      data-second-collection-type="memories"
+      data-second-collection-id="new-workplace"
+      data-second-collection-title="Новое место"
+
+      aria-label="Рабочее пространство"
+    ></button>
+
+
+    <!-- =====================================================
+         ДИАЛОГОВЫЙ ПЕРГАМЕНТ
+    ====================================================== -->
+
+    <div
+      class="location-dialogue"
+      id="novyUrengoyDialogue"
+      aria-live="polite"
+    >
+      <span
+        class="location-dialogue__line"
+        id="novyUrengoyDialogueText"
+      ></span>
+    </div>
+
+
+    <!-- =====================================================
+         НАХОДКА
+    ====================================================== -->
+
+    <div
+      class="location-collection-found"
+      id="novyUrengoyCollectionFound"
+      aria-live="polite"
+    >
+      <span class="location-collection-found__small">
+        Книга сохранила
+      </span>
+
+      <span
+        class="location-collection-found__title"
+        id="novyUrengoyCollectionFoundTitle"
+      ></span>
+    </div>
+
+
+    <!-- =====================================================
+         ПЕРВЫЙ ВХОД
+    ====================================================== -->
+
+    <div class="location-unlocked" id="novyUrengoyUnlocked">
+
+      <span class="location-unlocked__small">
+        Воспоминание разблокировано
+      </span>
+
+      <span class="location-unlocked__title">
+        Новый Уренгой
+      </span>
+
+    </div>
+
+
+    <!-- =====================================================
+         ВЫХОД
+    ====================================================== -->
+
+    <button
+      class="location-exit"
+      id="novyUrengoyExit"
+      type="button"
+      aria-label="Вернуться к карте"
+    >
+      <span>←</span>
+      <span>К карте</span>
+    </button>
+
+  </div>
+
+</section>

@@ -1,0 +1,76 @@
+<section
+  class="scene book-scene"
+  id="bookScene"
+>
+
+  <!-- Наш рисунок открытой книги -->
+  <div class="scene__art book-scene__art"></div>
+
+  <!-- Затемнение краёв -->
+  <div class="book-scene__vignette"></div>
+
+  <!-- Магическое свечение карты -->
+  <div
+    class="book-scene__map-glow"
+    id="bookMapGlow"
+  ></div>
+
+  <!-- Магические частицы -->
+  <div class="book-particles">
+    <span class="book-particle book-particle--1"></span>
+    <span class="book-particle book-particle--2"></span>
+    <span class="book-particle book-particle--3"></span>
+    <span class="book-particle book-particle--4"></span>
+    <span class="book-particle book-particle--5"></span>
+  </div>
+
+  <!--
+    Текст и поле располагаются
+    поверх пустого пергамента внизу.
+  -->
+  <div
+    class="book-dialogue"
+    id="bookDialogue"
+  >
+
+    <p
+      class="book-dialogue__text"
+      id="bookDialogueText"
+    >
+      Карта молчит.
+    </p>
+
+    <form
+      class="book-oath"
+      id="bookOathForm"
+    >
+
+      <input
+        class="book-oath__input"
+        id="bookOathInput"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Скажи ей то, что она хочет услышать..."
+        aria-label="Введите клятву"
+      >
+
+    </form>
+
+    <p
+      class="book-oath__message"
+      id="bookOathMessage"
+    ></p>
+
+  </div>
+
+  <!--
+    Финальная вспышка.
+    Она постепенно заполнит весь экран.
+  -->
+  <div
+    class="book-transition-light"
+    id="bookTransitionLight"
+  ></div>
+
+</section>

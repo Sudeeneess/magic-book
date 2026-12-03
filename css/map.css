@@ -1,0 +1,649 @@
+/* =========================================================
+   КАРТА
+========================================================= */
+
+.map-scene {
+  background:
+    #0c0705;
+}
+
+
+/* =========================================================
+   ИЛЛЮСТРАЦИЯ КАРТЫ
+========================================================= */
+
+.map-scene__art {
+  position: relative;
+
+  background-image:
+    url("../assets/map/life-map.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  overflow: hidden;
+}
+
+
+.map-opening-text {
+  position: absolute;
+
+  left: 50%;
+  top: 46%;
+
+  z-index: 35;
+
+  width: 70%;
+
+  transform:
+    translate(-50%, -50%);
+
+  color: #a51f1b;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      30px,
+      3vw,
+      52px
+    );
+
+  font-weight: 600;
+  font-style: italic;
+
+  line-height: 1.15;
+
+  letter-spacing:
+    0.035em;
+
+  text-align: center;
+
+  text-shadow:
+    0 1px 0
+      rgba(255, 224, 177, 0.42),
+    0 0 5px
+      rgba(91, 13, 11, 0.35),
+    0 2px 8px
+      rgba(48, 15, 9, 0.2);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+
+.map-opening-text.is-visible {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1);
+}
+
+
+.map-opening-text.is-gone {
+  opacity: 0;
+
+  transform:
+    translate(-50%, -54%)
+    scale(0.985);
+}
+
+
+/* =========================================================
+   ТОЧКИ ЛОКАЦИЙ
+========================================================= */
+
+.map-location {
+  position: absolute;
+
+  z-index: 20;
+
+  display: block;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+
+  cursor: default;
+
+  opacity: 0;
+  pointer-events: none;
+
+  outline: none;
+
+  transition:
+    opacity 0.6s ease,
+    filter 0.35s ease;
+}
+
+
+/* Локация доступна */
+
+.map-location.is-available {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   СВЕЧЕНИЕ ДОСТУПНОЙ ЛОКАЦИИ
+========================================================= */
+
+.map-location__glow {
+  position: absolute;
+
+  inset: 14%;
+
+  border-radius:
+    45% 55% 48% 52%
+    /
+    52% 43% 57% 48%;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 201, 88, 0.075) 0%,
+      rgba(255, 174, 53, 0.035) 44%,
+      rgba(255, 157, 36, 0) 72%
+    );
+
+  box-shadow:
+    inset 0 0 18px
+    rgba(255, 190, 70, 0.035);
+
+  opacity: 0.26;
+
+  animation:
+    locationBreath
+    4.2s
+    ease-in-out
+    infinite;
+
+  pointer-events: none;
+}
+
+
+/* Внешняя едва заметная аура */
+
+.map-location__glow::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -4%;
+
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 198, 83, 0.04),
+      rgba(255, 165, 40, 0) 68%
+    );
+
+  filter:
+    blur(8px);
+
+  opacity: 0.2;
+
+  animation:
+    locationAura
+    4.2s
+    ease-in-out
+    infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.map-location:hover
+.map-location__glow {
+  opacity: 0.48;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(255, 214, 116, 0.11) 0%,
+      rgba(255, 176, 55, 0.055) 46%,
+      rgba(255, 150, 30, 0) 74%
+    );
+
+  filter:
+    drop-shadow(
+      0 0 7px
+      rgba(255, 190, 73, 0.14)
+    );
+}
+
+
+/* Клавиатурный фокус */
+
+.map-location:focus-visible
+.map-location__glow {
+  opacity: 0.52;
+
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(246, 202, 111, 0.13);
+}
+
+
+/* =========================================================
+   УЖЕ ПОСЕЩЁННАЯ ЛОКАЦИЯ
+========================================================= */
+
+.map-location.is-visited
+.map-location__glow {
+  opacity: 0.09;
+
+  animation: none;
+}
+
+
+.map-location.is-visited
+.map-location__glow::before {
+  opacity: 0.08;
+
+  animation: none;
+}
+
+
+/* Но при наведении её всё ещё можно заметить */
+
+.map-location.is-visited:hover
+.map-location__glow {
+  opacity: 0.27;
+}
+
+
+/* =========================================================
+   АНИМАЦИЯ ВХОДА
+========================================================= */
+
+.map-location.is-entering
+.map-location__glow {
+  opacity: 0.55;
+
+  animation:
+    locationEnter
+    0.7s
+    ease
+    forwards;
+}
+
+
+/* =========================================================
+   КООРДИНАТЫ ЛОКАЦИЙ
+========================================================= */
+
+
+/* ПОЛОВИННОЕ */
+
+.map-location--polovinnoye {
+  left: 4.5%;
+  top: 27%;
+
+  width: 28%;
+  height: 28%;
+}
+
+
+/* НОВОСИБИРСК */
+
+.map-location--novosibirsk {
+  left: 18%;
+  top: 59%;
+
+  width: 27%;
+  height: 27%;
+}
+
+
+/* НОВЫЙ УРЕНГОЙ */
+
+.map-location--novy-urengoy {
+  left: 36%;
+  top: 8%;
+
+  width: 28%;
+  height: 28%;
+}
+
+
+/* ТЮМЕНЬ */
+
+.map-location--tyumen {
+  left: 64%;
+  top: 59%;
+
+  width: 27%;
+  height: 27%;
+}
+
+
+/* КРАСНОЯРСК */
+
+.map-location--krasnoyarsk {
+  left: 67%;
+  top: 25%;
+
+  width: 27%;
+  height: 27%;
+}
+
+
+/* =========================================================
+   ФИНАЛЬНОЕ ПРИГЛАШЕНИЕ
+========================================================= */
+
+.map-finale {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 80;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s ease;
+}
+
+
+.map-finale.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+
+.map-finale__veil {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(20, 11, 7, 0.46) 0%,
+      rgba(10, 5, 3, 0.78) 72%,
+      rgba(5, 2, 1, 0.9) 100%
+    );
+
+  backdrop-filter: blur(1px);
+}
+
+
+.map-finale__content {
+  position: relative;
+
+  z-index: 2;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: min(720px, 62%);
+
+  padding: 48px 56px;
+
+  border: none;
+  background: transparent;
+
+  color: #ead7aa;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  outline: none;
+}
+
+
+.map-finale__line {
+  margin:
+    0 0 18px;
+
+  color:
+    rgba(235, 216, 177, 0.82);
+
+  font-size:
+    clamp(18px, 1.55vw, 26px);
+
+  line-height: 1.55;
+
+  letter-spacing: 0.025em;
+
+  text-shadow:
+    0 2px 8px
+    rgba(0, 0, 0, 0.75);
+}
+
+
+.map-finale__line--important {
+  color: #e7c57f;
+
+  font-size:
+    clamp(21px, 1.8vw, 30px);
+
+  font-style: italic;
+}
+
+
+.map-finale__continue {
+  display: block;
+
+  margin-top: 38px;
+
+  color:
+    rgba(213, 180, 119, 0.48);
+
+  font-size:
+    11px;
+
+  font-style: italic;
+
+  letter-spacing: 0.18em;
+
+  transition:
+    color 0.35s ease;
+}
+
+
+.map-finale__content:hover
+.map-finale__continue {
+  color:
+    rgba(230, 199, 139, 0.82);
+}
+
+
+/* =========================================================
+   КНОПКА ВОЗВРАТА К КНИГЕ
+   ТОЛЬКО В FREE ROAM
+========================================================= */
+
+.map-book-return {
+  position: absolute;
+
+  left: 4%;
+  top: 6%;
+
+  z-index: 45;
+
+  padding:
+    8px
+    15px;
+
+  border:
+    1px solid
+    rgba(119, 72, 32, 0.42);
+
+  border-radius: 7px;
+
+  background:
+    rgba(229, 202, 148, 0.9);
+
+  color:
+    #4c2b19;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      11px,
+      0.95vw,
+      15px
+    );
+
+  letter-spacing:
+    0.04em;
+
+  box-shadow:
+    0 3px 11px
+    rgba(28, 12, 4, 0.18);
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.35s ease,
+    filter 0.25s ease;
+}
+
+
+.map-book-return.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.map-book-return:hover {
+  filter:
+    brightness(1.055);
+}
+
+
+/* =========================================================
+   АНИМАЦИИ
+========================================================= */
+
+@keyframes locationBreath {
+
+  0%,
+  100% {
+    opacity: 0.18;
+
+    transform:
+      scale(0.99);
+  }
+
+  50% {
+    opacity: 0.34;
+
+    transform:
+      scale(1.012);
+  }
+
+}
+
+
+@keyframes locationAura {
+
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.28;
+  }
+
+}
+
+
+@keyframes locationEnter {
+
+  0% {
+    transform:
+      scale(1);
+
+    filter:
+      brightness(1);
+  }
+
+  50% {
+    transform:
+      scale(1.025);
+
+    filter:
+      brightness(1.18);
+  }
+
+  100% {
+    transform:
+      scale(1.05);
+
+    filter:
+      brightness(1.3);
+  }
+
+}
+
+
+/* =========================================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================================= */
+
+@media
+(max-width: 700px) {
+
+  .map-finale {
+    bottom: 8%;
+
+    padding:
+      8px
+      14px;
+  }
+
+
+  .map-book-return {
+    left: 3%;
+    top: 4%;
+
+    padding:
+      7px
+      11px;
+  }
+
+}
