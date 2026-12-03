@@ -11,7 +11,7 @@
   position: relative;
 
   background-image:
-    url("/assets/final/family.png") !important;
+    url("../assets/final/family.png") !important;
 
   background-position: center;
   background-repeat: no-repeat;
@@ -27,7 +27,7 @@
 
 .final-mini-scene__art--sisters {
   background-image:
-    url("/assets/final/lera-rita.png") !important;
+    url("../assets/final/lera-rita.png") !important;
 
   background-position: center;
   background-repeat: no-repeat;
@@ -41,7 +41,7 @@
 
 .final-mini-scene__art--shamil {
   background-image:
-    url("/assets/final/rita-shamil.png") !important;
+    url("../assets/final/rita-shamil.png") !important;
 
   background-position: center;
   background-repeat: no-repeat;
